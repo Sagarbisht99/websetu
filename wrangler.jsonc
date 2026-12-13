@@ -1,0 +1,34 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "websetu",
+  "main": ".open-next/worker.js",
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": [
+    // Node.js APIs (net/tls are needed by nodemailer)
+    "nodejs_compat",
+    // Cache rule: only public URLs when fetching
+    "global_fetch_strictly_public",
+  ],
+  "assets": {
+    "directory": ".open-next/assets",
+    "binding": "ASSETS",
+  },
+  "services": [
+    {
+      "binding": "WORKER_SELF_REFERENCE",
+      // Must match "name" above
+      "service": "websetu",
+    },
+  ],
+  "observability": {
+    "enabled": true,
+  },
+  // websetu.live is not on this Cloudflare account yet. After adding the zone
+  // (and switching its nameservers at GoDaddy), uncomment the routes below and
+  // run `npm run deploy` to attach the custom domains:
+  //
+  // "routes": [
+  //   { "pattern": "websetu.live", "custom_domain": true },
+  //   { "pattern": "www.websetu.live", "custom_domain": true },
+  // ],
+}

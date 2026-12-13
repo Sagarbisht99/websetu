@@ -1,8 +1,10 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  cacheComponents: true,
-  partialPrefetching: true,
+  // `cacheComponents` and `partialPrefetching` are intentionally off: the
+  // OpenNext Cloudflare adapter does not fully support Cache Components yet
+  // (https://github.com/opennextjs/opennextjs-cloudflare/pull/1318), and the
+  // app does not use `use cache` / `cacheLife`.
   poweredByHeader: false,
   serverExternalPackages: ["nodemailer"],
   async headers() {
@@ -39,3 +41,7 @@ const nextConfig: NextConfig = {
 };
 
 export default nextConfig;
+
+// Makes Cloudflare bindings available to `next dev`.
+import { initOpenNextCloudflareForDev } from "@opennextjs/cloudflare";
+initOpenNextCloudflareForDev();

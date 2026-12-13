@@ -18,8 +18,7 @@ const redirectHosts = new Set([
  * Send them to the services index instead of a dead 404.
  */
 const legacyPathRedirects: Record<string, string> = {
-  "/services/crm": "/services",
-  "/services/gst-number-registration": "/services",
+  "/services/crm": "/services/custom-crm",
 };
 
 export function proxy(request: NextRequest) {
