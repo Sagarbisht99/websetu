@@ -111,6 +111,18 @@ Current deployment: **https://websetu.sagarbishtz589.workers.dev**
 npm run deploy
 ```
 
+### Workers Builds (GitHub CI)
+
+If the Worker is connected to this GitHub repo, set these in the dashboard
+under **Workers & Pages → websetu → Settings → Build → Build configuration**:
+
+- **Build command:** `npx @opennextjs/cloudflare build`
+- **Deploy command:** `npx @opennextjs/cloudflare deploy`
+
+`npm run build` alone is not enough there: it only runs `next build` and never
+creates `.open-next/`, which produces the error
+`Could not find compiled Open Next config, did you run the build command?`.
+
 Set or refresh the enquiry email secrets once:
 
 ```bash
