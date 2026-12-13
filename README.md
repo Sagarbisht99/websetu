@@ -113,14 +113,25 @@ npm run deploy
 
 ### Workers Builds (GitHub CI)
 
-If the Worker is connected to this GitHub repo, set these in the dashboard
-under **Workers & Pages → websetu → Settings → Build → Build configuration**:
+The default Workers Builds pipeline (`npm run build` followed by
+`npx wrangler deploy`) is enough, because `build` runs
+`opennextjs-cloudflare build` and produces the `.open-next/` output that
+deployment needs.
 
-- **Build command:** `npx @opennextjs/cloudflare build`
-- **Deploy command:** `npx @opennextjs/cloudflare deploy`
+`open-next.config.ts` sets `buildCommand: "npm run build:next"` so the adapter
+runs the plain `next build` instead of calling `npm run build` again (which
+would recurse forever). Keep both scripts in `package.json`; removing
+`build:next` breaks the build.
 
-`npm run build` alone is not enough there: it only runs `next build` and never
-creates `.open-next/`, which produces the error
+Dashboard settings under
+**Workers & Pages → websetu → Settings → Build → Build configuration**:
+
+- **Build command:** `npm run build`
+- **Deploy command:** `npx wrangler deploy`
+
+Wrangler detects the OpenNext project and runs `opennextjs-cloudflare deploy`
+automatically. If the build command is changed to `next build` directly, it
+only creates `.next/` and the deploy fails with
 `Could not find compiled Open Next config, did you run the build command?`.
 
 Set or refresh the enquiry email secrets once:
