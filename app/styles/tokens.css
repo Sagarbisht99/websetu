@@ -35,8 +35,7 @@
     --color-ink: #4C3B2F;
 
     /* Layout measurements */
-    --offer-strip-height: 42px;             /* dynamic header offers strip */
-    --header-offset: calc(116px + var(--offer-strip-height));
+    --header-offset: 116px;                 /* fixed topbar (36px) + nav (80px) */
     --ticker-height: 48px;                  /* fixed bottom ticker */
     --scroll-padding: calc(var(--header-offset) + 4px);
 

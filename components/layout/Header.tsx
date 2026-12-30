@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import { homeData, identity, services, site } from "@/lib/site";
+import { identity, services } from "@/lib/site";
 
 const NAV_ITEMS = [
   { label: "Home", href: "/", match: (path: string) => path === "/" },
@@ -70,7 +70,7 @@ export default function Header() {
     };
 
     const handleResize = () => {
-      if (window.innerWidth >= 768) setMobileOpen(false);
+      if (window.innerWidth >= 1024) setMobileOpen(false);
     };
 
     const handleClick = (event: MouseEvent) => {
@@ -92,50 +92,13 @@ export default function Header() {
   return (
     <>
       <div className="fixed top-0 inset-x-0 z-50">
-        <button
-          type="button"
-          className="offer-strip"
-          data-open-offer-popup
-          aria-haspopup="dialog"
-          aria-controls="offer-popup"
-        >
-          <span className="offer-strip-inner max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <span className="offer-strip-side offer-strip-side-left">
-              <span className="offer-strip-icon">
-                <i className="fa-solid fa-bolt" aria-hidden="true" />
-              </span>
-              <span>{site.offerStrip.left}</span>
-            </span>
-
-            <span className="offer-strip-label">
-              <span className="offer-strip-text">{homeData.offer.headline}</span>
-              <span className="offer-strip-cta">
-                Explore{" "}
-                <i
-                  className="fa-solid fa-arrow-right offer-strip-arrow"
-                  aria-hidden="true"
-                />
-              </span>
-            </span>
-
-            <span className="offer-strip-side offer-strip-side-right">
-              <span className="offer-strip-pulse" aria-hidden="true" />
-              {site.offerStrip.right}
-              <i
-                className="fa-solid fa-chevron-right offer-strip-side-arrow"
-                aria-hidden="true"
-              />
-            </span>
-          </span>
-        </button>
-
         <div className="bg-navy text-slate-300 border-b border-white/10">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="h-9 flex items-center justify-between gap-4 text-[11px]">
-              <div className="flex items-center gap-4 sm:gap-6 min-w-0">
+            <div className="h-9 flex items-center justify-between gap-3 sm:gap-4 text-[10px] sm:text-[11px] overflow-hidden">
+              <div className="flex flex-1 lg:flex-none items-center justify-between sm:justify-start gap-3 sm:gap-6 min-w-0">
                 <a
                   href={identity.phoneLink}
-                  className="flex items-center gap-1.5 hover:text-emeraldbrand transition whitespace-nowrap"
+                  className="flex items-center gap-1.5 hover:text-emeraldbrand transition whitespace-nowrap shrink-0"
                 >
                   <i className="fa-solid fa-phone text-[10px] text-emeraldbrand" />
                   <span>{identity.phone}</span>
@@ -148,11 +111,9 @@ export default function Header() {
                   <span className="truncate">{identity.email}</span>
                 </a>
               </div>
-              <div className="flex items-center gap-3 shrink-0">
-                <span className="flex items-center gap-1.5 min-w-0">
-                  <i className="fa-solid fa-location-dot text-[10px] text-emeraldbrand shrink-0" />
-                  <span className="truncate">{identity.address}</span>
-                </span>
+              <div className="hidden lg:flex items-center gap-1.5 min-w-0">
+                <i className="fa-solid fa-location-dot text-[10px] text-emeraldbrand shrink-0" />
+                <span className="truncate">{identity.address}</span>
               </div>
             </div>
           </div>
@@ -160,7 +121,7 @@ export default function Header() {
 
         <nav className="glass border-b border-slate-200 shadow-sm">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="grid grid-cols-[1fr_auto] md:grid-cols-[1fr_auto_1fr] items-center gap-4 h-20 py-4">
+            <div className="grid grid-cols-[1fr_auto] lg:grid-cols-[1fr_auto_1fr] items-center gap-4 h-20 py-4">
               <Link href="/" className="flex items-center justify-self-start">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
@@ -172,7 +133,7 @@ export default function Header() {
                 />
               </Link>
 
-              <div className="hidden md:flex items-center gap-1 lg:gap-2 text-[15px] font-semibold justify-self-center">
+              <div className="hidden lg:flex items-center gap-1 xl:gap-2 text-[15px] font-semibold justify-self-center">
                 {NAV_ITEMS.map((item) => {
                   const active = item.match(pathname);
 
@@ -251,7 +212,7 @@ export default function Header() {
               </div>
 
               <div className="flex items-center justify-self-end gap-3">
-                <div className="relative hidden md:block">
+                <div className="relative hidden lg:block">
                   <Link
                     href="/contact"
                     data-open-lead-popup
@@ -287,7 +248,7 @@ export default function Header() {
                 <button
                   id="mobile-menu-btn"
                   type="button"
-                  className="md:hidden inline-flex items-center justify-center w-10 h-10 rounded-lg border border-slate-200 text-navy"
+                  className="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded-lg border border-slate-200 text-navy"
                   aria-label="Open menu"
                   aria-expanded={mobileOpen}
                   aria-controls="mobile-menu"
@@ -300,7 +261,7 @@ export default function Header() {
 
             <div
               id="mobile-menu"
-              className={`scroll-area md:hidden ${mobileOpen ? "" : "hidden"} pb-4`}
+              className={`scroll-area lg:hidden ${mobileOpen ? "" : "hidden"} pb-4`}
             >
               <div className="flex flex-col gap-1 text-sm font-medium bg-white rounded-xl border border-slate-200 p-3 shadow-sm">
                 {NAV_ITEMS.map((item) => {
