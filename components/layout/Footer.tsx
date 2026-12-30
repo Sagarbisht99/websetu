@@ -158,20 +158,22 @@ export default function Footer() {
                   </a>
                 </li>
               </ul>
-              <div className="mt-5 flex gap-2">
-                {site.socials.map((social) => (
-                  <a
-                    key={social.label}
-                    href={social.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label={social.label}
-                    className="w-9 h-9 rounded-full border border-white/25 hover:bg-emeraldbrand hover:text-navy flex items-center justify-center transition"
-                  >
-                    <i className={social.icon} />
-                  </a>
-                ))}
-              </div>
+              {site.socials.length > 0 && (
+                <div className="mt-5 flex gap-2">
+                  {site.socials.map((social) => (
+                    <a
+                      key={social.label}
+                      href={social.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={social.label}
+                      className="w-9 h-9 rounded-full border border-white/25 hover:bg-emeraldbrand hover:text-navy flex items-center justify-center transition"
+                    >
+                      <i className={social.icon} />
+                    </a>
+                  ))}
+                </div>
+              )}
             </div>
           </div>
 

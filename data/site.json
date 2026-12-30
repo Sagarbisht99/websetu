@@ -12,14 +12,7 @@
     "copyright": "WebSetu. All rights reserved.",
     "siteUrl": "https://websetu.live"
   },
-  "socials": [
-    {
-      "label": "LinkedIn",
-      "url": "https://www.linkedin.com/company/websetu",
-      "icon": "fa-brands fa-linkedin-in",
-      "header": false
-    }
-  ],
+  "socials": [],
   "nav": [
     {
       "label": "Home",
