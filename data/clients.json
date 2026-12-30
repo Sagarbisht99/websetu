@@ -1,0 +1,27 @@
+{
+  "eyebrow": "Our Clients",
+  "title": "Trusted by Growing Businesses",
+  "intro": "From caterers and educators to printers and online academies, businesses rely on WebSetu to look professional and grow online.",
+  "items": [
+    {
+      "name": "Negi Caterers & Tiffin",
+      "logo": "/images/clients/negi-caterer.png"
+    },
+    {
+      "name": "VidyaVriddhi",
+      "logo": "/images/clients/vidya-vriddhi.png"
+    },
+    {
+      "name": "Rasvira",
+      "logo": "/images/clients/rasvira.png"
+    },
+    {
+      "name": "Ad2Print",
+      "logo": "/images/clients/ad2print.png"
+    },
+    {
+      "name": "Your Online MBA",
+      "logo": "/images/clients/youronlinemba.png"
+    }
+  ]
+}

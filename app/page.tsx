@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import JsonLd from "@/components/seo/JsonLd";
 import Hero from "@/components/home/Hero";
+import Clients from "@/components/home/Clients";
 import About from "@/components/home/About";
 import WhyChoose from "@/components/home/WhyChoose";
 import Services from "@/components/home/Services";
@@ -59,6 +60,7 @@ export default function HomePage() {
   return (
     <>
       <Hero />
+      <Clients />
       <About />
       <WhyChoose />
       <Services />

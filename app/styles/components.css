@@ -955,3 +955,77 @@ body.offer-popup-open { overflow: hidden; }
     .offer-popup-hero-spark, .offer-popup-hero-badge::before { animation: none; }
     .offer-tile, .offer-popup-cta, .offer-popup-close { transition: none; }
 }
+
+/* ==========================================================================
+   CLIENTS — infinite logo marquee
+   ========================================================================== */
+.clients-marquee {
+    position: relative;
+    overflow: hidden;
+    -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 7%, #000 93%, transparent 100%);
+    mask-image: linear-gradient(90deg, transparent 0, #000 7%, #000 93%, transparent 100%);
+}
+
+.clients-track {
+    display: flex;
+    width: max-content;
+    animation: clientsMarquee 36s linear infinite;
+    will-change: transform;
+    backface-visibility: hidden;
+}
+
+.clients-marquee:hover .clients-track { animation-play-state: paused; }
+
+@keyframes clientsMarquee {
+    from { transform: translate3d(0, 0, 0); }
+    to   { transform: translate3d(-50%, 0, 0); }
+}
+
+.clients-group {
+    display: flex;
+    flex: 0 0 auto;
+    align-items: center;
+    gap: 1.25rem;
+    padding-right: 1.25rem;
+}
+
+.client-logo-card {
+    flex: 0 0 auto;
+    width: 210px;
+    height: 104px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem 1.4rem;
+    background: var(--color-white);
+    border: 1px solid var(--color-slate-200);
+    border-radius: 1rem;
+    box-shadow: 0 14px 30px -24px rgba(36, 26, 18, .45);
+    transition: border-color var(--duration-base) ease, box-shadow var(--duration-base) ease, transform var(--duration-base) ease;
+}
+
+.client-logo-card:hover {
+    border-color: var(--color-orange-200);
+    box-shadow: 0 18px 34px -22px rgba(36, 26, 18, .4);
+    transform: translateY(-3px);
+}
+
+.client-logo-card img {
+    max-width: 150px;
+    max-height: 54px;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+}
+
+@media (max-width: 639px) {
+    .clients-group { gap: .875rem; padding-right: .875rem; }
+    .client-logo-card { width: 168px; height: 88px; padding: .85rem 1rem; border-radius: .875rem; }
+    .client-logo-card img { max-width: 128px; max-height: 44px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .clients-track { animation: none !important; }
+    .clients-marquee { overflow-x: auto; -webkit-mask-image: none; mask-image: none; }
+    .client-logo-card { transition: none; }
+}

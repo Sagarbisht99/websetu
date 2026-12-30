@@ -4,6 +4,7 @@ import blogsData from "@/data/blogs.json";
 import testimonialsData from "@/data/testimonials.json";
 import homeDataRaw from "@/data/home.json";
 import legalDataRaw from "@/data/legal.json";
+import clientsDataRaw from "@/data/clients.json";
 
 export type SocialLink = {
   label: string;
@@ -112,6 +113,18 @@ export type HomeData = {
   };
 };
 
+export type Client = {
+  name: string;
+  logo: string;
+};
+
+export type ClientsData = {
+  eyebrow: string;
+  title: string;
+  intro: string;
+  items: Client[];
+};
+
 export type LegalSection = {
   heading: string;
   body: string;
@@ -131,6 +144,8 @@ export const blogs = blogsData as BlogPost[];
 export const testimonials = testimonialsData as Testimonial[];
 export const homeData = homeDataRaw as HomeData;
 export const legalPages = legalDataRaw as Record<string, LegalPage>;
+export const clientsData = clientsDataRaw as ClientsData;
+export const clients = clientsData.items;
 
 export const identity = site.identity;
 export const siteUrl = identity.siteUrl.replace(/\/$/, "");
