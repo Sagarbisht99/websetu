@@ -1,7 +1,7 @@
 {
   "eyebrow": "Our Clients",
   "title": "Trusted by Growing Businesses",
-  "intro": "From caterers and educators to printers and online academies, businesses rely on WebSetu to look professional and grow online.",
+  "intro": "From caterers and educators to CA firms, startups and online academies, businesses rely on WebSetu to look professional and grow online.",
   "items": [
     {
       "name": "Negi Caterers & Tiffin",
@@ -22,6 +22,22 @@
     {
       "name": "Your Online MBA",
       "logo": "/images/clients/youronlinemba.png"
+    },
+    {
+      "name": "Apply MBBS",
+      "logo": "/images/clients/apply-mbbs.png"
+    },
+    {
+      "name": "StartUp CA",
+      "logo": "/images/clients/startup-ca.png"
+    },
+    {
+      "name": "Rajeev Kapoor & Associates",
+      "logo": "/images/clients/rajeev-kapoor-associates.png"
+    },
+    {
+      "name": "TC",
+      "logo": "/images/clients/tc.png"
     }
   ]
 }

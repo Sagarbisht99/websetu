@@ -1011,8 +1011,8 @@ body.offer-popup-open { overflow: hidden; }
 }
 
 .client-logo-card img {
-    max-width: 150px;
-    max-height: 54px;
+    max-width: 154px;
+    max-height: 58px;
     width: auto;
     height: auto;
     object-fit: contain;
@@ -1021,7 +1021,7 @@ body.offer-popup-open { overflow: hidden; }
 @media (max-width: 639px) {
     .clients-group { gap: .875rem; padding-right: .875rem; }
     .client-logo-card { width: 168px; height: 88px; padding: .85rem 1rem; border-radius: .875rem; }
-    .client-logo-card img { max-width: 128px; max-height: 44px; }
+    .client-logo-card img { max-width: 128px; max-height: 48px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
