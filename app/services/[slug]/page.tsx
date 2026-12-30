@@ -233,19 +233,25 @@ export default async function ServiceDetailPage({
                     </div>
                   ))}
                 </div>
-                <a
-                  href="#pricing"
-                  className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-accent hover:underline"
-                >
-                  View pricing plans
-                  <i className="fa-solid fa-arrow-down text-xs" />
-                </a>
+                {service.plans.length > 0 && (
+                  <a
+                    href="#pricing"
+                    className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-accent hover:underline"
+                  >
+                    View pricing plans
+                    <i className="fa-solid fa-arrow-down text-xs" />
+                  </a>
+                )}
               </div>
             </aside>
           </div>
 
           <div className="mt-8">
-            <div className="grid lg:grid-cols-[3fr_2fr] gap-6 items-stretch">
+            <div
+              className={`grid gap-6 items-stretch ${
+                service.video ? "lg:grid-cols-[3fr_2fr]" : ""
+              }`}
+            >
               <div className="rounded-2xl border border-orange-200 bg-orange-50/60 p-6 sm:p-7 h-full">
                 <span className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wide text-accent">
                   <i className="fa-solid fa-circle-check" />
@@ -271,9 +277,9 @@ export default async function ServiceDetailPage({
         </div>
       </section>
 
-      <section className="py-12 lg:py-16 bg-white" id="overview">
+      <section className="py-10 lg:py-12 bg-white" id="overview">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid lg:grid-cols-[3fr_2fr] gap-12">
+          <div className="grid lg:grid-cols-[3fr_2fr] gap-10">
             <div>
               <span className="text-emeraldbrand font-semibold tracking-wide uppercase text-xs">
                 About this service
@@ -319,40 +325,42 @@ export default async function ServiceDetailPage({
                   How {service.title} works with WebSetu
                 </figcaption>
               </figure>
-              <div className="bg-navy text-white rounded-3xl p-7 shadow-xl">
-                <div className="w-12 h-12 rounded-xl bg-white/10 flex items-center justify-center text-xl text-amberbrand">
+              <div className="bg-navy text-white rounded-3xl p-6 shadow-xl">
+                <div className="w-11 h-11 rounded-xl bg-white/10 flex items-center justify-center text-lg text-amberbrand">
                   <i className="fa-solid fa-headset" />
                 </div>
-                <h3 className="mt-5 text-xl font-bold">Need help choosing?</h3>
+                <h3 className="mt-4 text-xl font-bold">Need help choosing?</h3>
                 <p className="mt-2 text-sm text-slate-300 leading-6">
                   Talk to our team for a free 15-minute consultation. We will
                   understand your requirement and recommend the right plan for
                   your business.
                 </p>
-                <Link
-                  href="#contact"
-                  data-open-lead-popup
-                  className="inline-flex items-center gap-2 mt-6 px-6 py-3 rounded-full bg-amberbrand text-navy text-sm font-semibold hover:brightness-105 transition shadow btn-shine"
-                >
-                  Get in touch
-                  <i className="fa-solid fa-arrow-right text-xs" />
-                </Link>
-                <a
-                  href={`https://wa.me/${identity.whatsapp}`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 mt-3 px-6 py-3 rounded-full bg-[#25D366] text-white text-sm font-semibold hover:brightness-105 transition shadow"
-                >
-                  <i className="fa-brands fa-whatsapp" />
-                  WhatsApp us
-                </a>
+                <div className="mt-5 flex flex-wrap gap-3">
+                  <Link
+                    href="#contact"
+                    data-open-lead-popup
+                    className="flex-1 inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full bg-amberbrand text-navy text-sm font-semibold hover:brightness-105 transition shadow btn-shine whitespace-nowrap"
+                  >
+                    Get in touch
+                    <i className="fa-solid fa-arrow-right text-xs" />
+                  </Link>
+                  <a
+                    href={`https://wa.me/${identity.whatsapp}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex-1 inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full bg-[#25D366] text-white text-sm font-semibold hover:brightness-105 transition shadow whitespace-nowrap"
+                  >
+                    <i className="fa-brands fa-whatsapp" />
+                    WhatsApp us
+                  </a>
+                </div>
               </div>
             </aside>
           </div>
         </div>
       </section>
 
-      <section className="py-16 lg:py-20 bg-slate-50" id="all-services">
+      <section className="py-12 lg:py-16 bg-slate-50" id="all-services">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-3xl mx-auto">
             <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-orange-50 border border-orange-200 text-orange-700 text-xs font-semibold uppercase tracking-wide">
@@ -368,7 +376,7 @@ export default async function ServiceDetailPage({
             </p>
           </div>
 
-          <div className="mt-12 grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div className="mt-8 grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
             {otherServices.map((item) => (
               <Link
                 key={item.slug}
@@ -420,7 +428,8 @@ export default async function ServiceDetailPage({
         </div>
       </section>
 
-      <section className="py-16 lg:py-20 bg-white" id="pricing">
+      {service.plans.length > 0 && (
+      <section className="py-12 lg:py-16 bg-white" id="pricing">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-2xl mx-auto">
             <span className="text-emeraldbrand font-semibold tracking-wide uppercase text-xs">
@@ -435,7 +444,7 @@ export default async function ServiceDetailPage({
             </p>
           </div>
 
-          <div className="mt-12 grid md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-6xl mx-auto">
+          <div className="mt-8 grid md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-6xl mx-auto">
             {service.plans.map((plan) => (
               <article
                 key={plan.name}
@@ -488,14 +497,16 @@ export default async function ServiceDetailPage({
               </article>
             ))}
           </div>
-          <p className="mt-8 text-center text-xs text-slate-400">
+          <p className="mt-6 text-center text-xs text-slate-400">
             All plans include review by our service team. Applicable GST/taxes, if any, are
             charged as applicable.
           </p>
         </div>
       </section>
+      )}
 
-      <section className="py-16 lg:py-20 bg-white" id="faq">
+      {service.faqs.length > 0 && (
+      <section className="py-12 lg:py-16 bg-white" id="faq">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-2xl mx-auto">
             <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-orange-50 border border-orange-200 text-orange-700 text-xs font-semibold uppercase tracking-wide">
@@ -510,7 +521,7 @@ export default async function ServiceDetailPage({
             </p>
           </div>
 
-          <div className="mt-12 grid md:grid-cols-2 gap-4 max-w-5xl mx-auto">
+          <div className="mt-8 grid md:grid-cols-2 gap-4 max-w-5xl mx-auto">
             {service.faqs.map((faq) => (
               <details
                 key={faq.question}
@@ -528,7 +539,7 @@ export default async function ServiceDetailPage({
             ))}
           </div>
 
-          <p className="mt-8 text-center text-sm text-slate-500">
+          <p className="mt-6 text-center text-sm text-slate-500">
             Still have a question?{" "}
             <Link
               href="#contact"
@@ -540,8 +551,9 @@ export default async function ServiceDetailPage({
           </p>
         </div>
       </section>
+      )}
 
-      <section className="py-20 bg-white" id="testimonials">
+      <section className="py-12 lg:py-16 bg-white" id="testimonials">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center">
             <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-orange-50 border border-orange-200 text-orange-700 text-xs font-semibold uppercase tracking-wide">
@@ -560,7 +572,7 @@ export default async function ServiceDetailPage({
         </div>
       </section>
 
-      <section className="py-16 lg:py-20 bg-slate-50" id="blogs">
+      <section className="py-12 lg:py-16 bg-slate-50" id="blogs">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-2xl mx-auto">
             <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-orange-50 border border-orange-200 text-orange-700 text-xs font-semibold uppercase tracking-wide">
@@ -575,7 +587,7 @@ export default async function ServiceDetailPage({
               Google My Business, SEO and online growth.
             </p>
           </div>
-          <div className="mt-12 grid md:grid-cols-3 gap-6">
+          <div className="mt-8 grid md:grid-cols-3 gap-6">
             {latestBlogs.map((post, index) => (
               <BlogCard key={post.slug} post={post} delay={index + 1} />
             ))}
