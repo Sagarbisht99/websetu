@@ -6,7 +6,6 @@ const nextConfig: NextConfig = {
   // (https://github.com/opennextjs/opennextjs-cloudflare/pull/1318), and the
   // app does not use `use cache` / `cacheLife`.
   poweredByHeader: false,
-  serverExternalPackages: ["nodemailer"],
   async headers() {
     return [
       {
