@@ -10,7 +10,7 @@ Canonical origin: **https://websetu.live** (non-www).
 - Next.js 16 (App Router, Turbopack, Cache Components)
 - React 19 + TypeScript
 - Tailwind CSS 4
-- Nodemailer for enquiry emails
+- Resend for enquiry emails
 - Data-driven pages from `data/*.json`
 
 ## Local development
@@ -45,26 +45,26 @@ SEO_BASE_URL=https://websetu.live npm run seo:audit
 ## Enquiry email setup
 
 The contact form posts to `app/api/inquiry/route.ts`, which sends the enquiry
-by email through the [Brevo](https://www.brevo.com/) transactional email HTTP
-API (`https://api.brevo.com/v3/smtp/email`). SMTP/Nodemailer is not used
-because Cloudflare Workers do not support outbound SMTP sockets.
+by email through the [Resend](https://resend.com/) transactional email HTTP
+API (`https://api.resend.com/emails`). SMTP/Nodemailer is not used because
+Cloudflare Workers do not support outbound SMTP sockets.
 
-1. Create a Brevo account and verify a sender email under
-   **Senders, Domains & Dedicated IPs → Senders**.
-2. Create an API key under **SMTP & API → API Keys**.
+1. Add and verify your sending domain in Resend (**Domains → Add Domain** and
+   add the DNS records it gives you).
+2. Create an API key under **API Keys → Create API Key** (starts with `re_`).
 3. Fill in the values in `.env.local` (or `.env`) and restart the server.
 
 ```bash
-BREVO_API_KEY=xkeysib-your-api-key
-MAIL_FROM="WebSetu Website <sagarbishtz589@gmail.com>"
-MAIL_TO=sagarbishtz589@gmail.com
+RESEND_API_KEY=re_your-api-key
+MAIL_FROM="WebSetu Website <hello@websetu.live>"
+MAIL_TO=websetu492@gmail.com
 ```
 
-`MAIL_FROM` must use a sender email verified in Brevo. `MAIL_TO` and
-`MAIL_FROM` default to the email in `data/site.json`. The form collects only
-name, email, phone number, state and service. Validation runs on both the
-client and the server, and a missing mail configuration returns a clear error
-instead of silently dropping the enquiry.
+`MAIL_FROM` must use a domain verified in Resend. It defaults to
+`WebSetu Website <hello@websetu.live>`. `MAIL_TO` defaults to the email in
+`data/site.json`. The form collects only name, email, phone number, state and
+service. Validation runs on both the client and the server, and a missing mail
+configuration returns a clear error instead of silently dropping the enquiry.
 
 ## SEO and crawl files
 
@@ -131,12 +131,12 @@ only creates `.next/` and the deploy fails with
 Set or refresh the enquiry email secrets once:
 
 ```bash
-npx wrangler secret put BREVO_API_KEY
+npx wrangler secret put RESEND_API_KEY
 npx wrangler secret put MAIL_FROM
 npx wrangler secret put MAIL_TO
 ```
 
-Wrangler stores `BREVO_API_KEY`, `MAIL_TO` and `MAIL_FROM` as encrypted Worker
+Wrangler stores `RESEND_API_KEY`, `MAIL_TO` and `MAIL_FROM` as encrypted Worker
 secrets. Alternatively, `npx wrangler secret bulk .env` uploads the whole `.env`
 file. `GOOGLE_SITE_VERIFICATION` and `BING_SITE_VERIFICATION` can be added
 the same way if HTML-tag verification is preferred over DNS TXT records.

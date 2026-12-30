@@ -22,7 +22,8 @@ export class MailConfigError extends Error {
   }
 }
 
-const BREVO_ENDPOINT = "https://api.brevo.com/v3/smtp/email";
+const RESEND_ENDPOINT = "https://api.resend.com/emails";
+const DEFAULT_FROM = "WebSetu Website <hello@websetu.live>";
 
 function parseSender(raw: string): { name: string; email: string } {
   const match = raw.match(/^\s*(.*?)\s*<([^<>]+)>\s*$/);
@@ -36,13 +37,13 @@ function parseSender(raw: string): { name: string; email: string } {
 }
 
 function readMailConfig(): MailConfig {
-  const apiKey = process.env.BREVO_API_KEY?.trim();
-  const rawFrom = process.env.MAIL_FROM?.trim() || siteData.identity.email;
+  const apiKey = process.env.RESEND_API_KEY?.trim();
+  const rawFrom = process.env.MAIL_FROM?.trim() || DEFAULT_FROM;
   const to = process.env.MAIL_TO?.trim() || siteData.identity.email;
 
   if (!apiKey) {
     throw new MailConfigError(
-      "BREVO_API_KEY is missing. Set it in .env.local or as a Worker secret.",
+      "RESEND_API_KEY is missing. Set it in .env.local or as a Worker secret.",
     );
   }
   if (!rawFrom) {
@@ -135,36 +136,35 @@ export async function sendInquiryEmail(inquiry: Inquiry) {
   const config = readMailConfig();
   const { subject, text, html } = buildMessage(inquiry);
 
-  const response = await fetch(BREVO_ENDPOINT, {
+  const response = await fetch(RESEND_ENDPOINT, {
     method: "POST",
     headers: {
-      accept: "application/json",
+      authorization: `Bearer ${config.apiKey}`,
       "content-type": "application/json",
-      "api-key": config.apiKey,
     },
     body: JSON.stringify({
-      sender: { name: config.fromName, email: config.fromEmail },
-      to: [{ email: config.to }],
-      replyTo: { email: inquiry.email, name: inquiry.name },
+      from: `${config.fromName} <${config.fromEmail}>`,
+      to: [config.to],
+      reply_to: inquiry.email,
       subject,
-      textContent: text,
-      htmlContent: html,
+      text,
+      html,
     }),
     signal: AbortSignal.timeout(15_000),
   });
 
   const payload = (await response.json().catch(() => null)) as
-    | { messageId?: string; message?: string; code?: string }
+    | { id?: string; message?: string; name?: string }
     | null;
 
   if (!response.ok) {
     const detail =
-      payload?.message || `Brevo API responded with status ${response.status}`;
-    throw new Error(`Brevo send failed: ${detail}`);
+      payload?.message || `Resend API responded with status ${response.status}`;
+    throw new Error(`Resend send failed: ${detail}`);
   }
 
   return {
-    messageId: payload?.messageId ?? "",
+    messageId: payload?.id ?? "",
     accepted: [config.to],
   };
 }
