@@ -9,6 +9,11 @@
     // Cache rule: only public URLs when fetching
     "global_fetch_strictly_public",
   ],
+  "vars": {
+    // Non-secret mail settings. RESEND_API_KEY is stored as a Worker secret.
+    "MAIL_FROM": "WebSetu Website <hello@websetu.live>",
+    "MAIL_TO": "websetu492@gmail.com",
+  },
   "assets": {
     "directory": ".open-next/assets",
     "binding": "ASSETS",
