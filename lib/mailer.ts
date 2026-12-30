@@ -1,4 +1,3 @@
-import nodemailer from "nodemailer";
 import siteData from "@/data/site.json";
 
 export type Inquiry = {
@@ -10,12 +9,9 @@ export type Inquiry = {
 };
 
 type MailConfig = {
-  host: string;
-  port: number;
-  secure: boolean;
-  user?: string;
-  pass?: string;
-  from: string;
+  apiKey: string;
+  fromName: string;
+  fromEmail: string;
   to: string;
 };
 
@@ -26,41 +22,44 @@ export class MailConfigError extends Error {
   }
 }
 
+const BREVO_ENDPOINT = "https://api.brevo.com/v3/smtp/email";
+
+function parseSender(raw: string): { name: string; email: string } {
+  const match = raw.match(/^\s*(.*?)\s*<([^<>]+)>\s*$/);
+  if (match) {
+    return {
+      name: match[1] || siteData.identity.siteName,
+      email: match[2].trim(),
+    };
+  }
+  return { name: siteData.identity.siteName, email: raw.trim() };
+}
+
 function readMailConfig(): MailConfig {
-  const user = process.env.SMTP_USER?.trim();
-  const pass = process.env.SMTP_PASS?.trim();
-  const host =
-    process.env.SMTP_HOST?.trim() ||
-    (user?.toLowerCase().endsWith("@gmail.com") ? "smtp.gmail.com" : "");
-  const port = Number(process.env.SMTP_PORT || 587);
-  const secure =
-    process.env.SMTP_SECURE?.trim().toLowerCase() === "true" || port === 465;
-  const from = process.env.MAIL_FROM?.trim() || user || "";
+  const apiKey = process.env.BREVO_API_KEY?.trim();
+  const rawFrom = process.env.MAIL_FROM?.trim() || siteData.identity.email;
   const to = process.env.MAIL_TO?.trim() || siteData.identity.email;
 
-  if (!host) {
+  if (!apiKey) {
     throw new MailConfigError(
-      "SMTP_HOST is missing. Set it in .env.local or use a Gmail address for SMTP_USER.",
+      "BREVO_API_KEY is missing. Set it in .env.local or as a Worker secret.",
     );
   }
-  if (!Number.isInteger(port) || port <= 0) {
-    throw new MailConfigError("SMTP_PORT must be a valid port number.");
-  }
-  if (!from) {
-    throw new MailConfigError(
-      "MAIL_FROM is missing and SMTP_USER cannot be used as the sender.",
-    );
+  if (!rawFrom) {
+    throw new MailConfigError("MAIL_FROM is missing.");
   }
   if (!to) {
     throw new MailConfigError("MAIL_TO is missing.");
   }
-  if ((user && !pass) || (!user && pass)) {
-    throw new MailConfigError(
-      "Set both SMTP_USER and SMTP_PASS, or leave both empty for an open relay.",
-    );
-  }
 
-  return { host, port, secure, user, pass, from, to };
+  const sender = parseSender(rawFrom);
+
+  return {
+    apiKey,
+    fromName: sender.name,
+    fromEmail: sender.email,
+    to,
+  };
 }
 
 function escapeHtml(value: string): string {
@@ -134,33 +133,38 @@ function buildMessage(inquiry: Inquiry) {
 
 export async function sendInquiryEmail(inquiry: Inquiry) {
   const config = readMailConfig();
-  const transporter = nodemailer.createTransport({
-    host: config.host,
-    port: config.port,
-    secure: config.secure,
-    auth:
-      config.user && config.pass
-        ? { user: config.user, pass: config.pass }
-        : undefined,
-    connectionTimeout: 10_000,
-    greetingTimeout: 10_000,
-    socketTimeout: 15_000,
-  });
-
   const { subject, text, html } = buildMessage(inquiry);
 
-  try {
-    const info = await transporter.sendMail({
-      from: config.from,
-      to: config.to,
-      replyTo: inquiry.email,
+  const response = await fetch(BREVO_ENDPOINT, {
+    method: "POST",
+    headers: {
+      accept: "application/json",
+      "content-type": "application/json",
+      "api-key": config.apiKey,
+    },
+    body: JSON.stringify({
+      sender: { name: config.fromName, email: config.fromEmail },
+      to: [{ email: config.to }],
+      replyTo: { email: inquiry.email, name: inquiry.name },
       subject,
-      text,
-      html,
-    });
+      textContent: text,
+      htmlContent: html,
+    }),
+    signal: AbortSignal.timeout(15_000),
+  });
 
-    return info;
-  } finally {
-    transporter.close();
+  const payload = (await response.json().catch(() => null)) as
+    | { messageId?: string; message?: string; code?: string }
+    | null;
+
+  if (!response.ok) {
+    const detail =
+      payload?.message || `Brevo API responded with status ${response.status}`;
+    throw new Error(`Brevo send failed: ${detail}`);
   }
+
+  return {
+    messageId: payload?.messageId ?? "",
+    accepted: [config.to],
+  };
 }

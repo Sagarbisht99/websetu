@@ -4,7 +4,7 @@
   "main": ".open-next/worker.js",
   "compatibility_date": "2026-12-01",
   "compatibility_flags": [
-    // Node.js APIs (net/tls are needed by nodemailer)
+    // Node.js APIs
     "nodejs_compat",
     // Cache rule: only public URLs when fetching
     "global_fetch_strictly_public",

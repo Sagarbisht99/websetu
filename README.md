@@ -45,32 +45,26 @@ SEO_BASE_URL=https://websetu.live npm run seo:audit
 ## Enquiry email setup
 
 The contact form posts to `app/api/inquiry/route.ts`, which sends the enquiry
-by email through Nodemailer. Configure SMTP locally and on the host:
+by email through the [Brevo](https://www.brevo.com/) transactional email HTTP
+API (`https://api.brevo.com/v3/smtp/email`). SMTP/Nodemailer is not used
+because Cloudflare Workers do not support outbound SMTP sockets.
 
-1. Copy `.env.example` to `.env.local`.
-2. Fill in the SMTP values.
-3. Restart the server.
-
-Gmail requires 2-Step Verification and an
-[App Password](https://myaccount.google.com/apppasswords) — a normal Gmail
-password will not work.
+1. Create a Brevo account and verify a sender email under
+   **Senders, Domains & Dedicated IPs → Senders**.
+2. Create an API key under **SMTP & API → API Keys**.
+3. Fill in the values in `.env.local` (or `.env`) and restart the server.
 
 ```bash
-SMTP_HOST=smtp.gmail.com
-SMTP_PORT=587
-SMTP_SECURE=false
-SMTP_USER=sagarbishtz589@gmail.com
-SMTP_PASS=your-16-character-app-password
+BREVO_API_KEY=xkeysib-your-api-key
+MAIL_FROM="WebSetu Website <sagarbishtz589@gmail.com>"
 MAIL_TO=sagarbishtz589@gmail.com
-# MAIL_FROM="WebSetu Website <sagarbishtz589@gmail.com>"
 ```
 
-`SMTP_HOST` is inferred as `smtp.gmail.com` when `SMTP_USER` is a Gmail
-address. `MAIL_TO` defaults to the email in `data/site.json`; `MAIL_FROM`
-defaults to `SMTP_USER`. The form collects only name, email, phone number,
-state and service. Validation runs on both the client and the server, and a
-missing mail configuration returns a clear error instead of silently dropping
-the enquiry.
+`MAIL_FROM` must use a sender email verified in Brevo. `MAIL_TO` and
+`MAIL_FROM` default to the email in `data/site.json`. The form collects only
+name, email, phone number, state and service. Validation runs on both the
+client and the server, and a missing mail configuration returns a clear error
+instead of silently dropping the enquiry.
 
 ## SEO and crawl files
 
@@ -137,11 +131,14 @@ only creates `.next/` and the deploy fails with
 Set or refresh the enquiry email secrets once:
 
 ```bash
-npx wrangler secret bulk .env
+npx wrangler secret put BREVO_API_KEY
+npx wrangler secret put MAIL_FROM
+npx wrangler secret put MAIL_TO
 ```
 
-Wrangler stores `SMTP_*`, `MAIL_TO` and `MAIL_FROM` as encrypted Worker
-secrets. `GOOGLE_SITE_VERIFICATION` and `BING_SITE_VERIFICATION` can be added
+Wrangler stores `BREVO_API_KEY`, `MAIL_TO` and `MAIL_FROM` as encrypted Worker
+secrets. Alternatively, `npx wrangler secret bulk .env` uploads the whole `.env`
+file. `GOOGLE_SITE_VERIFICATION` and `BING_SITE_VERIFICATION` can be added
 the same way if HTML-tag verification is preferred over DNS TXT records.
 
 ### Attach websetu.live
