@@ -213,7 +213,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         />
         <script
           dangerouslySetInnerHTML={{
-            __html: "document.documentElement.classList.add('js');",
+            __html:
+              "document.documentElement.classList.add('js');" +
+              "setTimeout(function(){if(!window.__websetuEffects){document.querySelectorAll('.reveal').forEach(function(el){el.classList.add('is-visible')});}},2500);",
           }}
         />
       </head>

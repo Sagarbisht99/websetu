@@ -42,6 +42,7 @@ export default function PageEffects() {
 
   useEffect(() => {
     document.documentElement.classList.add("js");
+    (window as unknown as { __websetuEffects?: boolean }).__websetuEffects = true;
 
     const revealItems = Array.from(
       document.querySelectorAll<HTMLElement>(".reveal"),
