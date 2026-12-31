@@ -7,6 +7,7 @@ import FloatingActions from "@/components/layout/FloatingActions";
 import Chatbot from "@/components/layout/Chatbot";
 import LeadPopup from "@/components/layout/LeadPopup";
 import OfferPopup from "@/components/layout/OfferPopup";
+import CookieConsent from "@/components/layout/CookieConsent";
 import PageEffects from "@/components/layout/PageEffects";
 import JsonLd from "@/components/seo/JsonLd";
 import { identity, services, site, siteUrl } from "@/lib/site";
@@ -228,6 +229,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <Chatbot />
         <LeadPopup />
         <OfferPopup />
+        <CookieConsent />
         <PageEffects />
         <JsonLd data={globalSchema} />
       </body>

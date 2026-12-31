@@ -235,6 +235,79 @@ export default function AboutPage() {
         </div>
       </section>
 
+      <section
+        className="relative overflow-hidden py-16 lg:py-20 bg-cream"
+        id="team"
+      >
+        <div
+          className="absolute -top-24 -right-24 w-72 h-72 rounded-full bg-orange-100/60 blur-3xl"
+          aria-hidden="true"
+        />
+        <div
+          className="absolute -bottom-24 -left-24 w-72 h-72 rounded-full bg-amber-100/60 blur-3xl"
+          aria-hidden="true"
+        />
+
+        <div className="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="reveal">
+            <SectionHeading
+              eyebrow={about.team.eyebrow}
+              title={about.team.title}
+              intro={about.team.intro}
+            />
+          </div>
+
+          <div className="mt-12 grid xl:grid-cols-2 gap-6 lg:gap-8 items-stretch">
+            {about.team.members.map((member, index) => (
+              <article
+                key={member.name}
+                className="group reveal bg-white rounded-3xl border border-orange-100 shadow-lg overflow-hidden hover-card flex flex-col sm:flex-row"
+                data-delay={index + 1}
+              >
+                <div className="relative sm:w-52 lg:w-56 shrink-0 overflow-hidden bg-white">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={member.image}
+                    alt={`${member.name} — ${member.role} at WebSetu`}
+                    loading="lazy"
+                    className="block w-full h-auto sm:absolute sm:inset-0 sm:h-full sm:w-full sm:object-cover sm:object-center"
+                  />
+                </div>
+
+                <div className="flex flex-1 flex-col p-6 sm:p-7">
+                  <div className="w-11 h-11 rounded-xl bg-orange-100 text-accent flex items-center justify-center text-lg icon-pop">
+                    <i className={`fa-solid ${member.icon}`} aria-hidden="true" />
+                  </div>
+                  <h3 className="mt-4 text-lg sm:text-xl font-bold text-navy leading-snug">
+                    {member.name}
+                  </h3>
+                  <p className="mt-1 text-sm font-semibold text-accentdark">
+                    {member.role}
+                  </p>
+                  <span className="mt-3 inline-flex w-fit items-center gap-1.5 rounded-full bg-orange-50 border border-orange-200 px-3 py-1 text-[10px] font-bold uppercase tracking-wide text-orange-700">
+                    <i className="fa-solid fa-briefcase" aria-hidden="true" />
+                    {member.experience}
+                  </span>
+                  <p className="mt-3 text-sm leading-6 text-slate-600 flex-1">
+                    {member.bio}
+                  </p>
+                  <div className="mt-5 flex flex-wrap gap-2">
+                    {member.skills.map((skill) => (
+                      <span
+                        key={skill}
+                        className="inline-flex items-center rounded-full bg-orange-50 border border-orange-100 px-2.5 py-1 text-[11px] font-semibold text-navy"
+                      >
+                        {skill}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
       <section className="py-16 lg:py-20 bg-slate-50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-3xl mx-auto reveal">

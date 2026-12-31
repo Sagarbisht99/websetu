@@ -393,6 +393,41 @@
       ],
       "whoNote": "Every project is shaped around your customers, your services and the results you want online."
     },
+    "team": {
+      "eyebrow": "Our Team",
+      "title": "The People Behind WebSetu",
+      "intro": "Meet the specialists who plan, build and grow your online presence — from the first conversation to the final launch.",
+      "members": [
+        {
+          "name": "Sagar Bisht",
+          "role": "Founder & Full Stack Developer",
+          "experience": "5 Years Experience",
+          "bio": "Full Stack Developer who has been creating websites for 5 years. He leads the design, development and launch of every project at WebSetu.",
+          "image": "/images/team/sagar-bisht.jpg",
+          "icon": "fa-code",
+          "skills": [
+            "Web Design",
+            "Web Development",
+            "E-Commerce",
+            "Performance"
+          ]
+        },
+        {
+          "name": "Shubham Chaudhary",
+          "role": "Sales Executive",
+          "experience": "10 Years Experience",
+          "bio": "Doing sales for 10 years across different sectors. He listens to your requirement and helps you choose the right service, timeline and budget.",
+          "image": "/images/team/shubham-chaudhary.jpg",
+          "icon": "fa-handshake",
+          "skills": [
+            "Consultation",
+            "Requirement Analysis",
+            "Pricing",
+            "Client Support"
+          ]
+        }
+      ]
+    },
     "whatWeDo": {
       "eyebrow": "What We Do",
       "title": "Web Development & Digital Growth Under One Roof",

@@ -28,6 +28,14 @@
   "observability": {
     "enabled": true,
   },
+  // Worker Previews do not inherit top-level vars. Use Preview-safe values so
+  // preview deployments never send test enquiries to the production mailbox.
+  "previews": {
+    "vars": {
+      "MAIL_FROM": "WebSetu Preview <onboarding@resend.dev>",
+      "MAIL_TO": "delivered@resend.dev",
+    },
+  },
   // websetu.live is not on this Cloudflare account yet. After adding the zone
   // (and switching its nameservers at GoDaddy), uncomment the routes below and
   // run `npm run deploy` to attach the custom domains:
