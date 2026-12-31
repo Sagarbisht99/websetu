@@ -128,6 +128,12 @@ automatically. If the build command is changed to `next build` directly, it
 only creates `.next/` and the deploy fails with
 `Could not find compiled Open Next config, did you run the build command?`.
 
+Pull request Preview deployments run with `npx wrangler preview` and do not
+inherit top-level `vars`, so `wrangler.jsonc` defines `previews.vars` with
+Preview-safe mail addresses (`delivered@resend.dev`). Previews also need their
+own secrets when testing the contact form: `npx wrangler preview secret put
+RESEND_API_KEY --name <branch-name>`.
+
 Set or refresh the enquiry email secrets once:
 
 ```bash
